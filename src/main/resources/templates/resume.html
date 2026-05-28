@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><title>Resume Fragment</title></head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     RESUME SECTION
+     Shows experience, education, and skills from the DB.
+════════════════════════════════════════════════════════ -->
+<div th:fragment="resume">
+    <div class="container px-5 my-5">
+
+        <!-- Page title + Download Resume button -->
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bolder">
+                <span class="text-gradient d-inline">Resume</span>
+            </h1>
+        </div>
+
+        <div class="row gx-5 justify-content-center">
+            <div class="col-lg-11 col-xl-9 col-xxl-8">
+
+                <!-- ── Experience Section ────────────────────────────── -->
+                <section class="mb-5">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h2 class="text-primary fw-bolder mb-0">
+                            <i class="bi bi-briefcase me-2"></i>Experience
+                        </h2>
+                        <!-- Download Resume button -->
+                        <a th:if="${homeContent?.resumePdfUrl != null && !homeContent.resumePdfUrl.isEmpty()}"
+                           th:href="${homeContent.resumePdfUrl}"
+                           class="btn btn-primary px-4 py-3"
+                           target="_blank">
+                            <i class="bi bi-download me-2"></i>Download Resume
+                        </a>
+                    </div>
+
+                    <!-- Empty state -->
+                    <div th:if="${#lists.isEmpty(experiences)}"
+                         class="alert alert-light text-muted text-center">
+                        No experience entries. Add them from Admin Panel.
+                    </div>
+
+                    <!-- Experience cards -->
+                    <div th:each="exp : ${experiences}"
+                         class="card shadow border-0 rounded-4 mb-4">
+                        <div class="card-body p-4 p-lg-5">
+                            <div class="row align-items-start gx-5">
+
+                                <!-- Date + role badge -->
+                                <div class="col-12 col-lg-4 mb-4 mb-lg-0">
+                                    <div class="bg-light p-4 rounded-4 text-center text-lg-start">
+                                        <div class="text-primary fw-bolder mb-1">
+                                            <span th:text="${exp.startYear}">2020</span>
+                                            &ndash;
+                                            <span th:text="${exp.endYear ?: 'Present'}">Present</span>
+                                        </div>
+                                        <div class="fw-bolder" th:text="${exp.title}">Job Title</div>
+                                        <div class="text-muted small" th:text="${exp.company}">Company</div>
+                                        <div class="text-muted small" th:text="${exp.location}">Location</div>
+                                    </div>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="col-12 col-lg-8">
+                                    <p class="mb-0" th:text="${exp.description}">Description</p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── Education Section ─────────────────────────────── -->
+                <section class="mb-5">
+                    <h2 class="text-secondary fw-bolder mb-4">
+                        <i class="bi bi-mortarboard me-2"></i>Education
+                    </h2>
+
+                    <div th:if="${#lists.isEmpty(educations)}"
+                         class="alert alert-light text-muted text-center">
+                        No education entries. Add them from Admin Panel.
+                    </div>
+
+                    <div th:each="edu : ${educations}"
+                         class="card shadow border-0 rounded-4 mb-4">
+                        <div class="card-body p-4 p-lg-5">
+                            <div class="row align-items-start gx-5">
+
+                                <div class="col-12 col-lg-4 mb-4 mb-lg-0">
+                                    <div class="bg-light p-4 rounded-4 text-center text-lg-start">
+                                        <div class="text-secondary fw-bolder mb-1">
+                                            <span th:text="${edu.startYear}">2018</span>
+                                            &ndash;
+                                            <span th:text="${edu.endYear}">2022</span>
+                                        </div>
+                                        <div class="fw-bolder" th:text="${edu.institution}">University</div>
+                                        <div class="text-muted small" th:text="${edu.location}">Location</div>
+                                        <div class="fst-italic mt-1">
+                                            <div class="small text-muted" th:text="${edu.degreeType}">Degree</div>
+                                            <div class="small text-muted" th:text="${edu.fieldOfStudy}">Field</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-lg-8">
+                                    <p class="mb-0" th:text="${edu.description}">Description</p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ── Skills Section ────────────────────────────────── -->
+                <section>
+                    <div class="card shadow border-0 rounded-4 mb-5">
+                        <div class="card-body p-4 p-lg-5">
+
+                            <!-- Professional Skills -->
+                            <div class="mb-5" th:if="${!#lists.isEmpty(proSkills)}">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="feature bg-primary bg-gradient-primary-to-secondary
+                                                text-white rounded-3 me-3">
+                                        <i class="bi bi-tools"></i>
+                                    </div>
+                                    <h3 class="fw-bolder mb-0">
+                                        <span class="text-gradient d-inline">Professional Skills</span>
+                                    </h3>
+                                </div>
+                                <div class="row row-cols-1 row-cols-md-3 g-3">
+                                    <div th:each="skill : ${proSkills}" class="col">
+                                        <div class="d-flex align-items-center bg-light rounded-4 p-3 h-100">
+                                            <i class="bi bi-check-circle-fill text-primary me-2"></i>
+                                            <span th:text="${skill.skillName}">Skill</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Programming Languages -->
+                            <div th:if="${!#lists.isEmpty(langSkills)}">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="feature bg-primary bg-gradient-primary-to-secondary
+                                                text-white rounded-3 me-3">
+                                        <i class="bi bi-code-slash"></i>
+                                    </div>
+                                    <h3 class="fw-bolder mb-0">
+                                        <span class="text-gradient d-inline">Languages & Technologies</span>
+                                    </h3>
+                                </div>
+                                <div class="row row-cols-1 row-cols-md-3 g-3">
+                                    <div th:each="skill : ${langSkills}" class="col">
+                                        <div class="d-flex align-items-center bg-light rounded-4 p-3 h-100">
+                                            <i class="bi bi-terminal-fill text-primary me-2"></i>
+                                            <span th:text="${skill.skillName}">Language</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Prompt to add skills if none exist -->
+                            <div th:if="${#lists.isEmpty(proSkills) && #lists.isEmpty(langSkills)}"
+                                 class="text-muted text-center py-3">
+                                No skills added yet. Go to the Admin Panel to add skills.
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

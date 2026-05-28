@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><title>Projects Fragment</title></head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     PROJECTS SECTION — dynamically lists all projects
+════════════════════════════════════════════════════════ -->
+<div th:fragment="projects">
+
+    <section class="py-5">
+        <div class="container px-5 mb-5">
+
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bolder mb-0">
+                    <span class="text-gradient d-inline">Projects</span>
+                </h1>
+                <p class="text-muted mt-2">Things I've built</p>
+            </div>
+
+            <!-- Empty state when no projects have been added yet -->
+            <div th:if="${#lists.isEmpty(projects)}" class="text-center py-5">
+                <i class="bi bi-code-slash display-1 text-muted opacity-25"></i>
+                <p class="text-muted mt-3">No projects yet. Add some from the Admin Panel.</p>
+            </div>
+
+            <!-- Project cards grid -->
+            <div th:unless="${#lists.isEmpty(projects)}"
+                 class="row gx-5 justify-content-center">
+                <div class="col-lg-11 col-xl-9 col-xxl-8">
+
+                    <!-- Loop through each project -->
+                    <div th:each="project : ${projects}"
+                         class="card overflow-hidden shadow rounded-4 border-0 mb-5">
+                        <div class="card-body p-0">
+
+                            <!-- Responsive flex: stacks vertically on small screens -->
+                            <div class="d-flex flex-column flex-md-row align-items-stretch">
+
+                                <!-- Project info -->
+                                <div class="p-4 p-md-5 flex-grow-1">
+                                    <h2 class="fw-bolder mb-3"
+                                        th:text="${project.name}">Project Name</h2>
+
+                                    <p class="text-muted mb-4"
+                                       th:text="${project.description}">
+                                        Description
+                                    </p>
+
+                                    <!-- Action links -->
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <!-- GitHub link -->
+                                        <a th:if="${project.githubUrl != null && !project.githubUrl.isEmpty()}"
+                                           th:href="${project.githubUrl}"
+                                           class="btn btn-primary btn-sm px-3"
+                                           target="_blank" rel="noopener noreferrer">
+                                            <i class="bi bi-github me-1"></i>GitHub
+                                        </a>
+                                        <!-- Live demo link -->
+                                        <a th:if="${project.liveUrl != null && !project.liveUrl.isEmpty()}"
+                                           th:href="${project.liveUrl}"
+                                           class="btn btn-outline-primary btn-sm px-3"
+                                           target="_blank" rel="noopener noreferrer">
+                                            <i class="bi bi-box-arrow-up-right me-1"></i>Live Demo
+                                        </a>
+                                    </div>
+
+                                    <!-- Embedded YouTube video (if videoUrl provided) -->
+                                    <div th:if="${project.videoUrl != null && !project.videoUrl.isEmpty()}"
+                                         class="ratio ratio-16x9 mt-4 rounded-3 overflow-hidden">
+                                        <iframe th:src="${project.videoUrl}"
+                                                title="Project Video"
+                                                allowfullscreen
+                                                loading="lazy">
+                                        </iframe>
+                                    </div>
+                                </div>
+
+                                <!-- Project thumbnail image -->
+                                <div th:if="${project.thumbnailImage != null && !project.thumbnailImage.isEmpty()}"
+                                     class="d-flex align-items-center justify-content-center
+                                            bg-light overflow-hidden"
+                                     style="min-height: 200px; max-width: 300px; width: 100%;">
+                                    <img th:src="'/uploads/' + ${project.thumbnailImage}"
+                                         th:alt="${project.name}"
+                                         class="img-fluid object-fit-cover w-100 h-100"
+                                         style="max-height: 300px;"
+                                         onerror="this.parentElement.style.display='none'" />
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end th:each -->
+
+                </div>
+            </div>
+            <!-- end th:unless -->
+
+        </div>
+    </section>
+
+    <!-- ── Call-to-action banner ─────────────────────────────────────── -->
+    <section class="py-5 bg-gradient-primary-to-secondary text-white">
+        <div class="container px-5 my-5">
+            <div class="text-center">
+                <h2 class="display-4 fw-bolder mb-4">Let's build something together</h2>
+                <a class="btn btn-outline-light btn-lg px-5 py-3 fs-6 fw-bolder"
+                   th:href="@{/contact}">
+                    <i class="bi bi-envelope me-2"></i>Contact me
+                </a>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>

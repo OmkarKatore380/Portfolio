@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><title>Home Fragment</title></head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     HERO SECTION — dynamic content from HomeContent entity
+════════════════════════════════════════════════════════ -->
+<header class="py-5" th:fragment="home">
+    <div class="container px-5 pb-5">
+        <div class="row gx-5 align-items-center">
+
+            <!-- ── Left column: text content ────────────────────────── -->
+            <div class="col-xxl-5">
+                <div class="text-center text-xxl-start">
+
+                    <!-- Badge, e.g. "Backend · Full-Stack · Java" -->
+                    <div class="badge bg-gradient-primary-to-secondary text-white mb-4">
+                        <div class="text-uppercase"
+                             th:text="${homeContent?.badgeText ?: 'Backend · Full-Stack · Java'}">
+                            Backend · Full-Stack · Java
+                        </div>
+                    </div>
+
+                    <!-- Greeting subtitle -->
+                    <div class="fs-3 fw-light text-muted"
+                         th:text="${homeContent?.subtitle ?: 'Hi, I am'}">
+                        Hi, I am
+                    </div>
+
+                    <!-- Main headline -->
+                    <h1 class="display-3 fw-bolder mb-5">
+                        <span class="text-gradient d-inline"
+                              th:text="${homeContent?.headline ?: 'Building robust and scalable systems'}">
+                            Building robust and scalable systems
+                        </span>
+                    </h1>
+
+                    <!-- CTA Buttons -->
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xxl-start mb-3">
+                        <a class="btn btn-primary btn-lg px-5 py-3 me-sm-3 fs-6 fw-bolder"
+                           th:href="${homeContent?.resumePdfUrl != null && !homeContent.resumePdfUrl.isEmpty()
+                                     ? homeContent.resumePdfUrl : '/resume'}"
+                           target="_blank">
+                            <i class="bi bi-file-earmark-person me-2"></i>Resume
+                        </a>
+                        <a class="btn btn-outline-dark btn-lg px-5 py-3 fs-6 fw-bolder"
+                           th:href="@{/projects}">
+                            <i class="bi bi-code-square me-2"></i>Projects
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ── Right column: profile picture ────────────────────── -->
+            <div class="col-xxl-7">
+                <div class="d-flex justify-content-center mt-5 mt-xxl-0">
+                    <div class="profile bg-gradient-primary-to-secondary">
+
+                        <!-- Profile image: uploaded photo or placeholder -->
+                        <img class="profile-img"
+                             th:src="${homeContent?.profileImage != null && !homeContent.profileImage.isEmpty()
+                                       ? '/uploads/' + homeContent.profileImage
+                                       : 'https://placehold.co/400x500/1e30f3/ffffff?text=Your+Photo'}"
+                             alt="Profile photo"
+                             onerror="this.src='https://placehold.co/400x500/1e30f3/ffffff?text=Your+Photo'" />
+
+                        <!-- Decorative dot patterns (cosmetic SVG) -->
+                        <div class="dots-1">
+                            <svg viewBox="0 0 191.6 1215.4" xmlns="http://www.w3.org/2000/svg">
+                                <g transform="translate(0,1280) scale(0.1,-0.1)">
+                                    <path d="M227.7,12788.6c-105-35-200-141-222-248c-43-206,163-412,369-369c155,32,275,190,260,339c-11,105-90,213-190,262C383.7,12801.6,289.7,12808.6,227.7,12788.6z"/>
+                                    <path d="M1507.7,12788.6c-151-50-253-216-222-362c25-119,136-230,254-255c194-41,395,142,375,339c-11,105-90,213-190,262C1663.7,12801.6,1569.7,12808.6,1507.7,12788.6z"/>
+                                    <path d="M227.7,11508.6c-105-35-200-141-222-248c-43-206,163-412,369-369c155,32,275,190,260,339c-11,105-90,213-190,262C383.7,11521.6,289.7,11528.6,227.7,11508.6z"/>
+                                    <path d="M1507.7,11508.6c-151-50-253-216-222-362c25-119,136-230,254-255c194-41,395,142,375,339c-11,105-90,213-190,262C1663.7,11521.6,1569.7,11528.6,1507.7,11508.6z"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="dots-2">
+                            <svg viewBox="0 0 191.6 1215.4" xmlns="http://www.w3.org/2000/svg">
+                                <g transform="translate(0,1280) scale(0.1,-0.1)">
+                                    <path d="M227.7,12788.6c-105-35-200-141-222-248c-43-206,163-412,369-369c155,32,275,190,260,339c-11,105-90,213-190,262C383.7,12801.6,289.7,12808.6,227.7,12788.6z"/>
+                                    <path d="M1507.7,12788.6c-151-50-253-216-222-362c25-119,136-230,254-255c194-41,395,142,375,339c-11,105-90,213-190,262C1663.7,12801.6,1569.7,12808.6,1507.7,12788.6z"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+</body>
+</html>

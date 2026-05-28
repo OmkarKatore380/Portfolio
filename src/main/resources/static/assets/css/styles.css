@@ -1,0 +1,158 @@
+/*!
+ * Portfolio - styles.css
+ * src/main/resources/static/assets/css/styles.css
+ *
+ * NOTE: Bootstrap CSS and Bootstrap Icons are loaded via <link> tags
+ * in master.html and admin/panel.html — NOT via @import here,
+ * because CSS @import of WebJar paths does not resolve correctly.
+ */
+
+/* ── CSS Variables ── */
+:root {
+    --primary:        #1e30f3;
+    --secondary:      #e21e80;
+    --gradient-start: #1e30f3;
+    --gradient-end:   #e21e80;
+    --font-main:      'Plus Jakarta Sans', sans-serif;
+    --profile-size:   22rem;
+}
+
+/* ── Global ── */
+html, body { height: 100%; }
+body { font-family: var(--font-main); color: #212529; }
+
+/* ── Gradient utilities ── */
+.bg-gradient-primary-to-secondary {
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%) !important;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ── Navbar ── */
+.navbar-brand { font-size: 1.25rem; letter-spacing: -0.02em; }
+.navbar-nav .nav-link { color: #6c757d; transition: color 0.2s ease; }
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active { color: var(--primary); }
+
+/* ── Hero badge ── */
+.badge.bg-gradient-primary-to-secondary {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.5em 1em;
+    border-radius: 50rem;
+}
+
+/* ── Hero headline ── */
+header h1.display-3 { letter-spacing: -0.03em; line-height: 1.1; }
+
+/* ── Profile image widget ── */
+.profile {
+    position: relative;
+    width:  var(--profile-size);
+    height: var(--profile-size);
+    border-radius: 50%;
+    padding: 6px;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    background: #f8f9fa;
+}
+
+.profile .dots-1,
+.profile .dots-2 {
+    position: absolute;
+    width: 1.75rem;
+    fill: var(--primary);
+    opacity: 0.25;
+}
+
+.profile .dots-1 { top: -1rem;    right: -1.5rem; }
+.profile .dots-2 { bottom: -0.5rem; left: -1.5rem; }
+
+/* ── Feature icon box ── */
+.feature {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width:  3rem;
+    height: 3rem;
+    font-size: 1.25rem;
+    border-radius: 0.75rem;
+    flex-shrink: 0;
+}
+
+/* ── Cards ── */
+.card.rounded-4 { border-radius: 1rem !important; }
+
+.card.shadow.rounded-4 {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07) !important;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card.shadow.rounded-4:hover {
+    box-shadow: 0 8px 40px rgba(30,48,243,0.12) !important;
+    transform: translateY(-3px);
+}
+
+/* ── Resume date box ── */
+.bg-light.p-4.rounded-4 {
+    background-color: #f0f4ff !important;
+    border-radius: 1rem !important;
+}
+
+/* ── Footer ── */
+footer.bg-white { border-top: 1px solid #dee2e6; }
+footer a:hover { color: var(--primary) !important; }
+
+/* ── CTA banner heading ── */
+section.bg-gradient-primary-to-secondary h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    border: none;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    border: none;
+}
+
+.btn-primary:active { transform: translateY(0); }
+.btn-outline-dark { font-weight: 700; letter-spacing: 0.02em; }
+
+/* ── Admin panel extras ── */
+.admin-sidebar { min-height: calc(100vh - 56px); }
+.nav-pills .nav-link.active { background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%); }
+
+/* ── Accessibility ── */
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* ── Responsive ── */
+@media (max-width: 1399.98px) { :root { --profile-size: 18rem; } }
+
+@media (max-width: 767.98px) {
+    :root { --profile-size: 14rem; }
+    header h1.display-3 { font-size: 2.25rem; }
+}

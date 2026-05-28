@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Portfolio Admin Panel</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <!-- Bootstrap CSS (CDN - reliable delivery) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+
+    <!-- Bootstrap Icons (CDN - reliable delivery) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Custom stylesheet -->
+    <link href="/assets/css/styles.css" rel="stylesheet" />
+
+    <!-- Cropper.js CSS for image cropping -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
+</head>
+<body class="bg-light" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+
+<!-- ═══════════════════════════════════════════════
+     TOP NAVBAR
+═══════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold" th:href="@{/admin}">
+            <i class="bi bi-gear-fill me-2"></i>Admin Panel
+        </a>
+        <a class="btn btn-sm btn-outline-light ms-auto" th:href="@{/}">
+            <i class="bi bi-house me-1"></i>View Site
+        </a>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     FLASH MESSAGES
+═══════════════════════════════════════════════ -->
+<div class="container-fluid px-4 mt-3">
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i>
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        <span th:text="${errorMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN LAYOUT: sidebar tabs + content
+═══════════════════════════════════════════════ -->
+<div class="container-fluid px-4 py-4">
+    <div class="row g-4">
+
+        <!-- ── Sidebar Tab Navigation ── -->
+        <div class="col-lg-2 col-md-3">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-2">
+                    <div class="nav flex-column nav-pills gap-1"
+                         id="adminTabList"
+                         role="tablist"
+                         aria-orientation="vertical">
+
+                        <button class="nav-link active text-start"
+                                id="tab-home-btn"
+                                data-bs-toggle="pill"
+                                data-bs-target="#tab-home"
+                                type="button" role="tab"
+                                aria-controls="tab-home"
+                                aria-selected="true">
+                            <i class="bi bi-house me-2"></i>Home
+                        </button>
+
+                        <button class="nav-link text-start"
+                                id="tab-projects-btn"
+                                data-bs-toggle="pill"
+                                data-bs-target="#tab-projects"
+                                type="button" role="tab"
+                                aria-controls="tab-projects"
+                                aria-selected="false">
+                            <i class="bi bi-folder me-2"></i>Projects
+                        </button>
+
+                        <button class="nav-link text-start"
+                                id="tab-experience-btn"
+                                data-bs-toggle="pill"
+                                data-bs-target="#tab-experience"
+                                type="button" role="tab"
+                                aria-controls="tab-experience"
+                                aria-selected="false">
+                            <i class="bi bi-briefcase me-2"></i>Experience
+                        </button>
+
+                        <button class="nav-link text-start"
+                                id="tab-education-btn"
+                                data-bs-toggle="pill"
+                                data-bs-target="#tab-education"
+                                type="button" role="tab"
+                                aria-controls="tab-education"
+                                aria-selected="false">
+                            <i class="bi bi-mortarboard me-2"></i>Education
+                        </button>
+
+                        <button class="nav-link text-start"
+                                id="tab-skills-btn"
+                                data-bs-toggle="pill"
+                                data-bs-target="#tab-skills"
+                                type="button" role="tab"
+                                aria-controls="tab-skills"
+                                aria-selected="false">
+                            <i class="bi bi-stars me-2"></i>Skills
+                        </button>
+
+                        <button class="nav-link text-start"
+                                id="tab-contact-btn"
+                                data-bs-toggle="pill"
+                                data-bs-target="#tab-contact"
+                                type="button" role="tab"
+                                aria-controls="tab-contact"
+                                aria-selected="false">
+                            <i class="bi bi-envelope me-2"></i>Contact
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Tab Content Panels ── -->
+        <div class="col-lg-10 col-md-9">
+            <div class="tab-content" id="adminTabContent">
+
+                <!-- ════════════════════════
+                     HOME TAB
+                ════════════════════════ -->
+                <div class="tab-pane fade show active"
+                     id="tab-home"
+                     role="tabpanel"
+                     aria-labelledby="tab-home-btn">
+
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-house me-2 text-primary"></i>Home / Hero Content</h5>
+                        </div>
+                        <div class="card-body px-4 pb-4">
+                            <form th:action="@{/admin/home}" method="post" enctype="multipart/form-data">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf != null}" />
+                                <input type="hidden" name="id" th:value="${homeContent?.id}" />
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Full Name</label>
+                                        <input type="text" class="form-control" name="fullName"
+                                               th:value="${homeContent?.fullName}" placeholder="Omkar Katore" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Subtitle / Greeting</label>
+                                        <input type="text" class="form-control" name="subtitle"
+                                               th:value="${homeContent?.subtitle}" placeholder="Hi, I am Omkar Katore" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Badge Text</label>
+                                        <input type="text" class="form-control" name="badgeText"
+                                               th:value="${homeContent?.badgeText}" placeholder="Backend · Full-Stack · Java" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Headline</label>
+                                        <input type="text" class="form-control" name="headline"
+                                               th:value="${homeContent?.headline}" placeholder="Building robust and scalable systems" />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">About Text</label>
+                                        <textarea class="form-control" name="aboutText" rows="4"
+                                                  placeholder="Write your bio here..."
+                                                  th:text="${homeContent?.aboutText}"></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">GitHub URL</label>
+                                        <input type="url" class="form-control" name="githubUrl"
+                                               th:value="${homeContent?.githubUrl}" placeholder="https://github.com/username" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">LinkedIn URL</label>
+                                        <input type="url" class="form-control" name="linkedinUrl"
+                                               th:value="${homeContent?.linkedinUrl}" placeholder="https://linkedin.com/in/username" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Twitter / X URL</label>
+                                        <input type="url" class="form-control" name="twitterUrl"
+                                               th:value="${homeContent?.twitterUrl}" placeholder="https://twitter.com/username" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Resume PDF URL</label>
+                                        <input type="text" class="form-control" name="resumePdfUrl"
+                                               th:value="${homeContent?.resumePdfUrl}" placeholder="/uploads/resume.pdf" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Copyright Text</label>
+                                        <input type="text" class="form-control" name="copyrightText"
+                                               th:value="${homeContent?.copyrightText}" placeholder="Omkar Katore 2025" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Profile Photo</label>
+                                        <input type="file" class="form-control" id="profileImageInput" name="profileImageFile" accept="image/*" onchange="handleProfileImageSelect(event)" />
+                                        <div class="form-text mt-2">Click to upload, then crop and adjust as needed.</div>
+                                        <div th:if="${homeContent?.profileImage != null}" class="mt-2">
+                                            <img th:src="@{'/uploads/' + ${homeContent.profileImage}}"
+                                                 alt="Profile" class="rounded-circle" style="width:60px;height:60px;object-fit:cover;" />
+                                            <span class="small text-muted ms-2" th:text="${homeContent.profileImage}"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary px-4">
+                                            <i class="bi bi-save me-2"></i>Save Home Content
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════════════════════════
+                     PROJECTS TAB
+                ════════════════════════ -->
+                <div class="tab-pane fade"
+                     id="tab-projects"
+                     role="tabpanel"
+                     aria-labelledby="tab-projects-btn">
+
+                    <div class="card shadow-sm border-0 rounded-4 mb-4">
+                        <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-folder me-2 text-primary"></i>Add New Project</h5>
+                        </div>
+                        <div class="card-body px-4 pb-4">
+                            <form th:action="@{/admin/projects/add}" method="post" enctype="multipart/form-data">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf != null}" />
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Project Name *</label>
+                                        <input type="text" class="form-control" name="name" required placeholder="My Awesome Project" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Display Order</label>
+                                        <input type="number" class="form-control" name="displayOrder" value="0" />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Description</label>
+                                        <textarea class="form-control" name="description" rows="3" placeholder="Project description..."></textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">GitHub URL</label>
+                                        <input type="url" class="form-control" name="githubUrl" placeholder="https://github.com/..." />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Live Demo URL</label>
+                                        <input type="url" class="form-control" name="liveUrl" placeholder="https://..." />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Video URL</label>
+                                        <input type="url" class="form-control" name="videoUrl" placeholder="https://youtube.com/..." />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Thumbnail Image</label>
+                                        <input type="file" class="form-control" name="thumbnailFile" accept="image/*" />
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary px-4">
+                                            <i class="bi bi-plus-circle me-2"></i>Add Project
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Existing Projects List -->
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                            <h5 class="fw-bold mb-0">Existing Projects</h5>
+                        </div>
+                        <div class="card-body px-4 pb-4">
+                            <div th:if="${#lists.isEmpty(projects)}" class="text-muted">No projects yet.</div>
+                            <div th:each="proj : ${projects}" class="border rounded-3 p-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="fw-bold mb-1" th:text="${proj.name}">Project Name</h6>
+                                        <p class="small text-muted mb-1" th:text="${proj.description}"></p>
+                                        <span class="badge bg-secondary" th:text="'Order: ' + ${proj.displayOrder}"></span>
+                                    </div>
+                                    <form th:action="@{'/admin/projects/delete/' + ${proj.id}}" method="post" class="ms-3">
+                                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf != null}" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Delete this project?')">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════════════════════════
+                     EXPERIENCE TAB
+                ════════════════════════ -->
+                <div class="tab-pane fade"
+                     id="tab-experience"
+                     role="tabpanel"
+                     aria-labelledby="tab-experience-btn">
+
+                    <div class="card shadow-sm border-0 rounded-4 mb-4">
+                        <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-briefcase me-2 text-primary"></i>Add Experience</h5>
+                        </div>
+                        <div class="card-body px-4 pb-4">
+                            <form th:action="@{/admin/experience/add}" method="post">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf != null}" />
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Job Title *</label>
+                                        <input type="text" class="form-control" name="title" required placeholder="Software Engineer" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Company *</label>
+                                        <input type="text" class="form-control" name="company" required placeholder="Acme Corp" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Start Year</label>
+                                        <input type="text" class="form-control" name="startYear" placeholder="2022" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">End Year</label>
+                                        <input type="text" class="form-control" name="endYear" placeholder="Present" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Location</label>
+                                        <input type="text" class="form-control" name="location" placeholder="Mumbai / Remote" />
+                                    </div>
+                                    <div class="col-md-10">
+                                        <label class="form-label fw-semibold">Description</label>
+                                        <textarea class="form-control" name="description" rows="3" placeholder="Responsibilities and achievements..."></textarea>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label fw-semibold">Order</label>
+                                        <input type="number" class="form-control" name="displayOrder" value="0" />
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary px-4">
+                                            <i class="bi bi-plus-circle me-2"></i>Add Experience
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                            <h5 class="fw-bold mb-0">Existing Experience</h5>
+                        </div>
+                        <div class="card-body px-4 pb-4">
+                            <div th:if="${#lists.isEmpty(experiences)}" class="text-muted">No experience entries yet.</div>
+                            <div th:each="exp : ${experiences}" class="border rounded-3 p-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="fw-bold mb-0" th:text="${exp.title}"></h6>
+                                        <p class="small mb-0 text-muted">
+                                            <span th:text="${exp.company}"></span> &bull;
+                                            <span th:text="${exp.startYear}"></span> –
+                                            <span th:text="${exp.endYear}"></span>
+                                        </p>
+                                    </div>
+                                    <form th:action="@{'/admin/experience/delete/' + ${exp.id}}" method="post" class="ms-3">
+                                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf != null}" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Delete this entry?')">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════════════════════════
+                     EDUCATION TAB
+                ════════════════════════ -->
+                <div class="tab-pane fade"
+                     id="tab-education"
+                     role="tabpanel"
+                     aria-labelledby="tab-education-btn">
+
+                    <div class="card shadow-sm border-0 rounded-4 mb-4">
+                        <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-mortarboard me-2 text-primary"></i>Add Education</h5>
+                        </div>
+                        <div class="card-body px-4 pb-4">
+                            <form th:action="@{/admin/education/add}" method="post">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf != null}" />
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Institution *</label>
+                                        <input type="text" class="form-control" name="institution" required placeholder="MIT" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Degree Type</label>
+                                        <input type="text" class="form-control" name="degreeType" placeholder="Bachelor's" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Field of Study</label>
+                                        <input type="text" class="form-control" name="fieldOfStudy" placeholder="Computer Science" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Location</label>
+                                        <input type="text" class="form-control" name="location" placeholder="Cambridge, MA" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Start Year</label>
+                                        <input type="text" class="form-control" name="startYear" placeholder="2018" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">End Year</label>
+                                        <input type="text" class="form-control" name="endYear" placeholder="2022" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Order</label>
+                                        <input type="number" class="form-control" name="displayOrder" value="0" />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Description</label>
+                                        <textarea class="form-control" name="description" rows="2" placeholder="GPA, achievements..."></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary px-4">
+                                            <i class="bi bi-plus-circle me-2"></i>Add Education
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                            <h5 class="fw-bold mb-0">Existing Education</h5>
+                        </div>
+                        <div class="card-body px-4 pb-4">
+                            <div th:if="${#lists.isEmpty(educations)}" class="text-muted">No education entries yet.</div>
+                            <div th:each="edu : ${educations}" class="border rounded-3 p-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="fw-bold mb-0" th:text="${edu.institution}"></h6>
+                                        <p class="small mb-0 text-muted">
+                                            <span th:text="${edu.degreeType}"></span>
+                                            <span th:if="${edu.fieldOfStudy}" th:text="' in ' + ${edu.fieldOfStudy}"></span>
+                                            &bull; <span th:text="${edu.startYear}"></span> – <span th:text="${edu.endYear}"></span>
+                                        </p>
+                                    </div>
+                                    <form th:action="@{'/admin/education/delete/' + ${edu.id}}" method="post" class="ms-3">
+                                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf != null}" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Delete this entry?')">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════════════════════════
+                     SKILLS TAB
+                ════════════════════════ -->
+                <div class="tab-pane fade"
+                     id="tab-skills"
+                     role="tabpanel"
+                     aria-labelledby="tab-skills-btn">
+
+                    <div class="card shadow-sm border-0 rounded-4 mb-4">
+                        <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-stars me-2 text-primary"></i>Add Skill</h5>
+                        </div>
+                        <div class="card-body px-4 pb-4">
+                            <form th:action="@{/admin/skills/add}" method="post">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf != null}" />
+                                <div class="row g-3">
+                                    <div class="col-md-5">
+                                        <label class="form-label fw-semibold">Skill Name *</label>
+                                        <input type="text" class="form-control" name="skillName" required placeholder="Spring Boot" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Category</label>
+                                        <select class="form-select" name="category">
+                                            <option value="PROFESSIONAL">Professional Skill</option>
+                                            <option value="LANGUAGE">Programming Language</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-semibold">Order</label>
+                                        <input type="number" class="form-control" name="displayOrder" value="0" />
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary px-4">
+                                            <i class="bi bi-plus-circle me-2"></i>Add Skill
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card shadow-sm border-0 rounded-4">
+                                <div class="card-header bg-white border-0 pt-3 px-4">
+                                    <h6 class="fw-bold mb-0">Professional Skills</h6>
+                                </div>
+                                <div class="card-body px-4 pb-3">
+                                    <div th:if="${#lists.isEmpty(allSkills)}" class="text-muted small">No skills yet.</div>
+                                    <div th:each="skill : ${allSkills}"
+                                         th:if="${skill.category == 'PROFESSIONAL'}"
+                                         class="d-flex justify-content-between align-items-center border-bottom py-2">
+                                        <span th:text="${skill.skillName}" class="fw-semibold"></span>
+                                        <form th:action="@{'/admin/skills/delete/' + ${skill.id}}" method="post">
+                                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf != null}" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card shadow-sm border-0 rounded-4">
+                                <div class="card-header bg-white border-0 pt-3 px-4">
+                                    <h6 class="fw-bold mb-0">Programming Languages</h6>
+                                </div>
+                                <div class="card-body px-4 pb-3">
+                                    <div th:if="${#lists.isEmpty(allSkills)}" class="text-muted small">No skills yet.</div>
+                                    <div th:each="skill : ${allSkills}"
+                                         th:if="${skill.category == 'LANGUAGE'}"
+                                         class="d-flex justify-content-between align-items-center border-bottom py-2">
+                                        <span th:text="${skill.skillName}" class="fw-semibold"></span>
+                                        <form th:action="@{'/admin/skills/delete/' + ${skill.id}}" method="post">
+                                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf != null}" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ════════════════════════
+                     CONTACT TAB
+                ════════════════════════ -->
+                <div class="tab-pane fade"
+                     id="tab-contact"
+                     role="tabpanel"
+                     aria-labelledby="tab-contact-btn">
+
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-envelope me-2 text-primary"></i>Contact Information</h5>
+                        </div>
+                        <div class="card-body px-4 pb-4">
+                            <form th:action="@{/admin/contact}" method="post">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" th:if="${_csrf != null}" />
+                                <input type="hidden" name="id" th:value="${contactInfo?.id}" />
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Email</label>
+                                        <input type="email" class="form-control" name="email"
+                                               th:value="${contactInfo?.email}" placeholder="your@email.com" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Phone</label>
+                                        <input type="text" class="form-control" name="phone"
+                                               th:value="${contactInfo?.phone}" placeholder="+91 XXXXX XXXXX" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Address</label>
+                                        <input type="text" class="form-control" name="address"
+                                               th:value="${contactInfo?.address}" placeholder="Mumbai, Maharashtra, India" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">LinkedIn URL</label>
+                                        <input type="url" class="form-control" name="linkedinUrl"
+                                               th:value="${contactInfo?.linkedinUrl}" placeholder="https://linkedin.com/in/..." />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">GitHub URL</label>
+                                        <input type="url" class="form-control" name="githubUrl"
+                                               th:value="${contactInfo?.githubUrl}" placeholder="https://github.com/..." />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Twitter / X URL</label>
+                                        <input type="url" class="form-control" name="twitterUrl"
+                                               th:value="${contactInfo?.twitterUrl}" placeholder="https://twitter.com/..." />
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary px-4">
+                                            <i class="bi bi-save me-2"></i>Save Contact Info
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /tab-content -->
+        </div><!-- /col -->
+    </div><!-- /row -->
+</div><!-- /container-fluid -->
+
+<!-- Bootstrap JS bundle (CDN) — MUST be at end of body BEFORE any tab JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Cropper.js for image cropping -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<!-- Profile Image Crop Modal -->
+<div class="modal fade" id="cropModal" tabindex="-1" aria-labelledby="cropModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cropModalLabel"><i class="bi bi-crop me-2"></i>Crop Profile Photo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <!-- Image container for cropper -->
+                        <div style="max-height: 400px; overflow: hidden;">
+                            <img id="imageToCrop" src="" alt="Image to crop" style="max-width: 100%; display: block;" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Preview</h6>
+                        <div class="crop-preview-container mb-3" style="width: 200px; height: 200px; overflow: hidden; border-radius: 50%; border: 2px solid #dee2e6;">
+                            <div id="cropPreview" style="width: 200px; height: 200px; overflow: hidden;"></div>
+                        </div>
+                        <h6>Size Adjustment</h6>
+                        <label class="form-label small">Zoom</label>
+                        <input type="range" class="form-range" id="zoomSlider" min="0.1" max="3" step="0.1" value="1" oninput="adjustZoom(this.value)" />
+                        <label class="form-label small mt-2">Rotation</label>
+                        <input type="range" class="form-range" id="rotateSlider" min="0" max="360" step="15" value="0" oninput="adjustRotate(this.value)" />
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="resetCrop()">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="applyCrop()">
+                    <i class="bi bi-check-lg me-2"></i>Apply & Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden canvas for cropped image output -->
+<canvas id="croppedCanvas" style="display: none;"></canvas>
+<!-- Hidden input to store the cropped image data -->
+<input type="hidden" id="croppedImageData" name="croppedImageData" />
+
+<script>
+    // Auto-dismiss alerts after 4 seconds
+    document.querySelectorAll('.alert').forEach(function(alertEl) {
+        setTimeout(function() {
+            var bsAlert = bootstrap.Alert.getOrCreateInstance(alertEl);
+            bsAlert.close();
+        }, 4000);
+    });
+
+    // Restore last active tab from localStorage (so refresh doesn't lose your position)
+    (function() {
+        var savedTab = localStorage.getItem('adminActiveTab');
+        if (savedTab) {
+            var tabEl = document.querySelector('[data-bs-target="' + savedTab + '"]');
+            if (tabEl) {
+                bootstrap.Tab.getOrCreateInstance(tabEl).show();
+            }
+        }
+        document.querySelectorAll('[data-bs-toggle="pill"]').forEach(function(btn) {
+            btn.addEventListener('shown.bs.tab', function(e) {
+                localStorage.setItem('adminActiveTab', e.target.getAttribute('data-bs-target'));
+            });
+        });
+    })();
+
+    // ═══════════════════════════════════════════════════════════════
+    // PROFILE IMAGE CROPPING FUNCTIONALITY
+    // ═══════════════════════════════════════════════════════════════
+
+    let cropper = null;
+    let originalImageFile = null;
+
+    function handleProfileImageSelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        originalImageFile = file;
+
+        // Read and display image in cropper modal
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const imageElement = document.getElementById('imageToCrop');
+            imageElement.src = e.target.result;
+
+            // Show the crop modal
+            const cropModal = new bootstrap.Modal(document.getElementById('cropModal'));
+            cropModal.show();
+
+            // Initialize cropper when modal is shown
+            document.getElementById('cropModal').addEventListener('shown.bs.modal', function() {
+                if (cropper) {
+                    cropper.destroy();
+                }
+                cropper = new Cropper(imageElement, {
+                    aspectRatio: 1, // Square crop for profile picture
+                    viewMode: 2,
+                    preview: '#cropPreview',
+                    autoCropArea: 0.9,
+                    responsive: true,
+                    guides: true,
+                    center: true,
+                    highlight: false,
+                    cropBoxMovable: true,
+                    cropBoxResizable: true,
+                    toggleDragModeOnDblclick: false,
+                });
+            });
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function adjustZoom(value) {
+        if (cropper) {
+            cropper.zoomTo(parseFloat(value));
+        }
+    }
+
+    function adjustRotate(value) {
+        if (cropper) {
+            // Reset to 0 then rotate to desired angle
+            cropper.rotateTo(parseFloat(value));
+        }
+    }
+
+    function resetCrop() {
+        if (cropper) {
+            cropper.reset();
+            document.getElementById('zoomSlider').value = 1;
+            document.getElementById('rotateSlider').value = 0;
+        }
+    }
+
+    function applyCrop() {
+        if (!cropper) return;
+
+        // Get cropped canvas with high quality (300x300 for profile picture)
+        const canvas = document.getElementById('croppedCanvas');
+        const croppedCanvas = cropper.getCroppedCanvas({
+            width: 300,
+            height: 300,
+            imageSmoothingEnabled: true,
+            imageSmoothingQuality: 'high',
+        });
+
+        // Convert canvas to blob
+        croppedCanvas.toBlob(function(blob) {
+            // Store the cropped image as base64 in hidden field for form submission
+            const base64Data = canvas.toDataURL('image/jpeg', 0.9);
+            document.getElementById('croppedImageData').value = base64Data;
+
+            // Create a File and add it to a hidden file input for proper multipart upload
+            const croppedFile = new File([blob], 'cropped-profile.jpg', { type: 'image/jpeg' });
+
+            // Create a hidden file input if it doesn't exist
+            let hiddenFileInput = document.getElementById('hiddenCroppedFile');
+            if (!hiddenFileInput) {
+                hiddenFileInput = document.createElement('input');
+                hiddenFileInput.type = 'file';
+                hiddenFileInput.id = 'hiddenCroppedFile';
+                hiddenFileInput.name = 'profileImageFile';
+                hiddenFileInput.style.display = 'none';
+                hiddenFileInput.required = true;
+                // Remove the original file input's name to avoid conflict
+                document.getElementById('profileImageInput').removeAttribute('name');
+                document.getElementById('profileImageInput').closest('.col-md-6').appendChild(hiddenFileInput);
+            }
+
+            // Set the file using DataTransfer
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(croppedFile);
+            hiddenFileInput.files = dataTransfer.files;
+
+            // Update the preview image to show the cropped result
+            const previewContainer = document.getElementById('profilePreviewContainer');
+            if (!previewContainer) {
+                // Create preview container if it doesn't exist
+                const colDiv = document.getElementById('profileImageInput').closest('.col-md-6');
+                const previewDiv = document.createElement('div');
+                previewDiv.id = 'profilePreviewContainer';
+                previewDiv.className = 'mt-2';
+                previewDiv.innerHTML = '<img id="profilePreview" src="' + base64Data + '" alt="Cropped Profile" class="rounded-circle" style="width:60px;height:60px;object-fit:cover;" /><span class="small text-success ms-2"><i class="bi bi-check-circle me-1"></i>Ready to save</span>';
+                colDiv.appendChild(previewDiv);
+            } else {
+                // Update existing preview
+                const previewImg = document.getElementById('profilePreview');
+                if (previewImg) {
+                    previewImg.src = base64Data;
+                }
+                // Update or add status message
+                let statusSpan = previewContainer.querySelector('span');
+                if (!statusSpan) {
+                    statusSpan = document.createElement('span');
+                    statusSpan.className = 'small text-success ms-2';
+                    previewContainer.appendChild(statusSpan);
+                }
+                statusSpan.innerHTML = '<i class="bi bi-check-circle me-1"></i>Ready to save';
+            }
+
+            // Close the modal
+            const cropModalEl = document.getElementById('cropModal');
+            const cropModal = bootstrap.Modal.getInstance(cropModalEl);
+            cropModal.hide();
+
+            // Destroy cropper
+            if (cropper) {
+                cropper.destroy();
+                cropper = null;
+            }
+
+            // Show success message
+            showCropSuccessMessage();
+        }, 'image/jpeg', 0.9);
+    }
+
+    function showCropSuccessMessage() {
+        // Create a temporary success alert
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show';
+        alertDiv.role = 'alert';
+        alertDiv.innerHTML = '<i class="bi bi-check-circle me-2"></i>Profile photo cropped successfully! Click "Save Home Content" to apply changes.';
+        alertDiv.style.position = 'fixed';
+        alertDiv.style.top = '80px';
+        alertDiv.style.right = '20px';
+        alertDiv.style.zIndex = '9999';
+        alertDiv.style.maxWidth = '400px';
+        document.body.appendChild(alertDiv);
+
+        // Auto-dismiss after 3 seconds
+        setTimeout(function() {
+            alertDiv.remove();
+        }, 3000);
+    }
+
+    // Clean up cropper when modal is hidden
+    document.getElementById('cropModal').addEventListener('hidden.bs.modal', function() {
+        if (cropper) {
+            cropper.destroy();
+            cropper = null;
+        }
+    });
+</script>
+
+</body>
+</html>

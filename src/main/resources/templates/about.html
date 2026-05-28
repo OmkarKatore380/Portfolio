@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><title>About Fragment</title></head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     ABOUT SECTION
+════════════════════════════════════════════════════════ -->
+<section class="bg-light py-5" th:fragment="about">
+    <div class="container px-5">
+        <div class="row gx-5 justify-content-center">
+            <div class="col-xxl-8">
+                <div class="text-center my-5">
+
+                    <h2 class="display-5 fw-bolder">
+                        <span class="text-gradient d-inline">About Me</span>
+                    </h2>
+
+                    <!-- About text from DB -->
+                    <p class="lead fw-light mb-4"
+                       th:text="${homeContent?.fullName != null
+                                  ? 'My name is ' + homeContent.fullName
+                                  : 'My name is Your Name'}">
+                        My name is Omkar Katore
+                    </p>
+
+                    <p class="text-muted"
+                       th:text="${homeContent?.aboutText ?: 'Add your bio in the Admin Panel.'}">
+                        Add your bio in the Admin Panel.
+                    </p>
+
+                    <!-- Social media links -->
+                    <div class="d-flex justify-content-center fs-2 gap-4 mt-4">
+
+                        <a class="text-gradient" aria-label="Twitter"
+                           th:href="${homeContent?.twitterUrl ?: '#'}"
+                           th:style="${homeContent?.twitterUrl == null ? 'opacity:0.3' : ''}">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+
+                        <a class="text-gradient" aria-label="LinkedIn"
+                           th:href="${homeContent?.linkedinUrl ?: '#'}"
+                           th:style="${homeContent?.linkedinUrl == null ? 'opacity:0.3' : ''}">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+
+                        <a class="text-gradient" aria-label="GitHub"
+                           th:href="${homeContent?.githubUrl ?: '#'}"
+                           th:style="${homeContent?.githubUrl == null ? 'opacity:0.3' : ''}">
+                            <i class="bi bi-github"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

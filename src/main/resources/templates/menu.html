@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><title>Menu Fragment</title></head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     NAVIGATION BAR
+     - Responsive: collapses into hamburger on mobile
+     - Active link is highlighted based on current page
+════════════════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-3 shadow-sm sticky-top"
+     th:fragment="menu">
+    <div class="container px-5">
+
+        <!-- Brand / Logo -->
+        <a class="navbar-brand" th:href="@{/home}">
+            <span class="fw-bolder text-primary"
+                  th:text="${homeContent != null ? homeContent.fullName : 'Portfolio'}">
+                Portfolio
+            </span>
+        </a>
+
+        <!-- Mobile hamburger toggle -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Collapsible nav links -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/home}"
+                       th:classappend="${title == 'Home'} ? 'active'">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/resume}"
+                       th:classappend="${title == 'Resume'} ? 'active'">Resume</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/projects}"
+                       th:classappend="${title == 'Projects'} ? 'active'">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/contact}"
+                       th:classappend="${title == 'Contact'} ? 'active'">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

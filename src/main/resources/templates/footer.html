@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><title>Footer Fragment</title></head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     FOOTER
+     Contains copyright info and a subtle Admin Panel link.
+════════════════════════════════════════════════════════ -->
+<footer class="bg-white py-4 mt-auto border-top" th:fragment="footer">
+    <div class="container px-5">
+        <div class="row align-items-center justify-content-between flex-column flex-sm-row">
+
+            <!-- Copyright text -->
+            <div class="col-auto">
+                <div class="small m-0 text-muted">
+                    Copyright &copy;
+                    <span th:text="${homeContent != null ? homeContent.copyrightText : 'Your Portfolio 2024'}">
+                        Your Portfolio 2024
+                    </span>
+                </div>
+            </div>
+
+            <!-- Footer links + Admin access -->
+            <div class="col-auto d-flex gap-3 align-items-center mt-2 mt-sm-0">
+                <a class="small text-muted text-decoration-none" th:href="@{/contact}">Contact</a>
+                <span class="text-muted">·</span>
+                <a class="small text-muted text-decoration-none" th:href="@{/resume}">Resume</a>
+                <span class="text-muted">·</span>
+                <!-- Admin panel link — keep subtle; secure with Spring Security in production -->
+                <a class="small text-muted text-decoration-none d-flex align-items-center gap-1"
+                   th:href="@{/admin}" title="Admin Panel">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Admin</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
